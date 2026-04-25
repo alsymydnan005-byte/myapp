@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>مصرف الراجحي - النظام السيادي المتكامل 2026</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --rajhi-blue: #0A1C5A;
+            --rajhi-bright: #0055FF;
+            --bg-pure: #FFFFFF;
+            --success-green: #4ADE80;
+            --danger-red: #EF4444;
+            --text-dark: #000000;
+            --text-gray: #555555;
+            --border-gray: #F0F0F0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background: var(--bg-pure); min-height: 100vh; overflow: hidden; display:flex; flex-direction:column; position:relative; }
+
+        body::before {
+            content: ""; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 85%; height: 70%; background: url('https://i.postimg.cc/3rXCdVhW/FB_IMG_1745442053833.jpg') no-repeat center;
+            background-size: contain; opacity: 0.03; z-index: -1; pointer-events: none; filter: grayscale(1);
+        }
+
+        .app-header {
+            background: rgba(255,255,255,0.98); backdrop-filter: blur(15px);
+            padding: 55px 25px 20px; display:flex; justify-content:space-between; align-items:center;
+            border-bottom:1.5px solid rgba(0,0,0,0.05); z-index:2000; box-shadow:0 8px 30px rgba(10,28,90,0.08);
+        }
+        .header-logo-3d { text-align:center; flex:1; cursor:pointer; }
+        .header-logo-3d img { width:50px; filter: drop-shadow(4px 8px 12px rgba(10,28,90,0.4)); transition:0.3s; }
+        .header-logo-3d h1 { font-size:17px; font-weight:900; color:var(--rajhi-blue); margin-top:5px; }
+
+        .page { display:none; flex:1; overflow-y:auto; padding-bottom:160px; position:relative; z-index:10; }
+        .page.active { display:block; animation: fadePage .4s ease-out; }
+        @keyframes fadePage { from { opacity:0; transform:translateY(15px);} to { opacity:1; transform:none; } }
+
+        .premium-card {
+            background: linear-gradient(135deg,#0A1C5A 0%,#1D3DB1 100%); margin:25px; border-radius:35px;
+            padding:35px; color:white; box-shadow:0 25px 50px -12px rgba(10,28,90,0.4); position:relative; overflow:hidden;
+        }
+        .card-balance { font-family:'Inter'; font-size:40px; font-weight:900; margin:10px 0; letter-spacing:-1px; }
+
+        .grid-services { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; padding:10px 25px; }
+        .service-btn { background:white; border-radius:20px; padding:20px 5px; text-align:center; box-shadow:0 10px 20px rgba(0,0,0,0.03); border:1px solid #F0F3F7; }
+
+        .nav-master {
+            position:fixed; bottom:0; width:100%; height:110px; background:rgba(255,255,255,0.98); backdrop-filter: blur(20px);
+            display:flex; align-items:center; justify-content:space-around; border-top:1px solid #EEE; z-index:5000; padding-bottom:25px;
+        }
+        .nav-link { text-align:center; color:#B0B9C5; font-size:11px; font-weight:900; cursor:pointer; }
+        .nav-link.active { color:var(--rajhi-blue); }
+        .halo-ring { width:85px; height:85px; background:white; border-radius:50%; margin-top:-75px; border:4px solid #FFF; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 25px rgba(0,85,255,0.2); position:relative; }
+        .halo-ring::after { content:""; position:absolute; width:110%; height:110%; border-radius:50%; border:2px solid var(--rajhi-bright); animation:pulse 2s infinite; box-shadow:0 0 15px var(--rajhi-bright); }
+        @keyframes pulse { 0%{ transform:scale(0.9); opacity:0.8;} 100%{ transform:scale(1.2); opacity:0;} }
+
+        .sel-opt { flex:1; text-align:center; padding:14px; border-radius:16px; font-size:13px; font-weight:800; color:#999; cursor:pointer; transition:0.3s; }
+        .sel-opt.active { background:white; color:var(--rajhi-bright); box-shadow:0 4px 12px rgba(0,0,0,0.08); }
+
+        .input-box-elite { background:#F8F9FB; margin:15px 25px; padding:20px; border-radius:22px; border:1.5px solid #EEE; }
+        .input-box-elite label { display:block; font-size:11px; color:#999; font-weight:900; margin-bottom:8px; }
+        .input-box-elite input, .input-box-elite select { width:100%; border:none; background:transparent; outline:none; font-size:16px; font-weight:900; color:var(--rajhi-blue); }
+
+        .transfer-panel { padding-bottom: 10px; }
+        .transfer-mini-cards { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; padding:0 25px 8px; }
+        .transfer-mini-card {
+            background:white; border:1px solid #EEF2F7; border-radius:20px; padding:16px 10px; text-align:center;
+            box-shadow:0 8px 20px rgba(10,28,90,0.05);
+        }
+        .transfer-mini-card i { font-size:20px; margin-bottom:10px; display:block; color:var(--rajhi-bright); }
+        .transfer-mini-card span { font-size:11px; font-weight:900; color:var(--rajhi-blue); line-height:1.5; display:block; }
+        .transfer-title-row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+        .transfer-title-badge {
+            min-width:48px; height:48px; border-radius:16px; display:flex; align-items:center; justify-content:center;
+            background:linear-gradient(135deg,#EAF1FF 0%,#F8FBFF 100%); color:var(--rajhi-bright); font-size:20px;
+            box-shadow: inset 0 0 0 1px rgba(0,85,255,0.08);
+        }
+        .input-box-elite.iconized { padding:16px 18px; }
+        .field-shell { display:flex; align-items:center; gap:14px; }
+        .field-icon-wrap {
+            width:50px; min-width:50px; height:50px; border-radius:16px; background:white; color:var(--rajhi-bright);
+            display:flex; align-items:center; justify-content:center; box-shadow:0 8px 18px rgba(0,85,255,0.10); font-size:18px;
+        }
+        .field-content { flex:1; }
+        .field-content label { margin-bottom:6px; }
+        .amount-row-elite { display:flex; align-items:center; gap:12px; }
+        .amount-chip {
+            min-width:56px; height:56px; border-radius:18px; background:white; display:flex; align-items:center; justify-content:center;
+            color:#10B981; box-shadow:0 8px 18px rgba(16,185,129,0.10); font-size:20px;
+        }
+        .amount-field-wrap { flex:2; }
+        .currency-wrap {
+            flex:1; display:flex; align-items:center; gap:10px; background:white; border-radius:18px; padding:0 14px; min-height:56px;
+            box-shadow:0 8px 18px rgba(10,28,90,0.05);
+        }
+        .currency-wrap i { color:#F59E0B; }
+        .transfer-action-btn {
+            background:linear-gradient(135deg,#0055FF 0%,#0A1C5A 100%); color:white; margin:30px 25px; padding:22px; border-radius:50px;
+            text-align:center; font-weight:900; font-size:20px; cursor:pointer; box-shadow:0 18px 35px rgba(0,85,255,0.28);
+            display:flex; align-items:center; justify-content:center; gap:12px;
+        }
+        .receipt-hero-note {
+            margin: 18px 25px 0; background:#F7FAFF; border:1px solid #E6EEFF; border-radius:20px; padding:16px 18px;
+            display:flex; align-items:center; gap:12px; color:var(--rajhi-blue);
+        }
+        .receipt-hero-note i { width:42px; height:42px; border-radius:14px; background:white; display:flex; align-items:center; justify-content:center; color:var(--rajhi-bright); box-shadow:0 8px 18px rgba(0,85,255,0.08); }
+
+        .toast-notification { position:fixed; top:-150px; left:50%; transform:translateX(-50%); width:90%; max-width:400px; background:rgba(144,164,255,0.95); backdrop-filter: blur(10px); border-radius:18px; padding:15px 20px; box-shadow:0 15px 35px rgba(0,0,0,0.2); z-index:9999; display:flex; flex-direction:column; transition: top .5s cubic-bezier(.175,.885,.32,1.275); }
+        .toast-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+        .toast-body { font-size:19px; font-weight:900; color:var(--text-dark); text-align:right; line-height:1.9; letter-spacing:0; font-family:'Cairo', sans-serif; }
+
+        .overlay-screen { position:fixed; top:0; left:0; width:100%; height:100%; z-index:6000; display:none; flex-direction:column; align-items:center; justify-content:center; color:white; }
+        #loading-screen { background: rgba(255,255,255,0.95); color:var(--rajhi-blue); }
+        #success-screen { background: linear-gradient(180deg,#0A1C5A 0%,#1A3BB0 100%); }
+        #fail-screen { background: linear-gradient(180deg,#7F1D1D 0%,#DC2626 100%); overflow:hidden; position:fixed; }
+        #fail-screen::before {
+            content:"";
+            position:absolute; inset:-40px; opacity:0.13; pointer-events:none;
+            background-repeat:repeat; background-size:210px 210px; transform:rotate(-14deg) scale(1.08);
+        }
+        #fail-screen.currency-usd::before {
+            background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Crect x='28' y='58' width='164' height='104' rx='18' fill='none' stroke='white' stroke-width='7'/%3E%3Ccircle cx='110' cy='110' r='34' fill='none' stroke='white' stroke-width='7'/%3E%3Ctext x='110' y='125' font-size='58' font-family='Arial' font-weight='900' text-anchor='middle' fill='white'%3E%24%3C/text%3E%3C/svg%3E");
+        }
+        #fail-screen.currency-sar::before {
+            background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Crect x='28' y='58' width='164' height='104' rx='18' fill='none' stroke='white' stroke-width='7'/%3E%3Ccircle cx='110' cy='110' r='34' fill='none' stroke='white' stroke-width='7'/%3E%3Ctext x='110' y='125' font-size='46' font-family='Arial' font-weight='900' text-anchor='middle' fill='white'%3ESAR%3C/text%3E%3C/svg%3E");
+        }
+        #fail-screen.currency-eur::before {
+            background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Crect x='28' y='58' width='164' height='104' rx='18' fill='none' stroke='white' stroke-width='7'/%3E%3Ccircle cx='110' cy='110' r='34' fill='none' stroke='white' stroke-width='7'/%3E%3Ctext x='110' y='126' font-size='58' font-family='Arial' font-weight='900' text-anchor='middle' fill='white'%3E%E2%82%AC%3C/text%3E%3C/svg%3E");
+        }
+        #fail-screen > * { position:relative; z-index:2; }
+        .fail-watermark-badge { margin-top:18px; padding:10px 18px; border-radius:999px; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.28); color:white; font-size:15px; font-weight:900; backdrop-filter:blur(6px); }
+        .spinner { width:60px; height:60px; border:6px solid #F0F0F0; border-top:6px solid var(--rajhi-bright); border-radius:50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 0%{ transform:rotate(0deg);} 100%{ transform:rotate(360deg);} }
+
+        #admin-panel { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9000; display:none; align-items:center; justify-content:center; padding:20px; }
+        .admin-box { background:white; width:100%; border-radius:25px; padding:25px; direction:rtl; }
+
+        /* RECEIPT STYLES (Flipped: container uses LTR to restore original left/right) */
+        .receipt-container {
+            width: 650px;
+            background: #ffffff;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.1);
+            position: relative;
+            margin: 30px auto;
+            direction: ltr; /* <- flipped to LTR so left/right placement is as intended */
+            text-align: left;
+            padding-bottom: 110px;
+            border-radius: 4px;
+            overflow: visible;
+        }
+
+        .top-line { height: 12px; background-color: #1a2a52; width:100%; display:block; }
+
+        .header-image { width:100%; display:block; }
+        .header-image img { width:100%; height:auto; display:block; object-fit:contain; }
+
+        .footer-image { width:100%; padding: 6px 36px 28px 36px; }
+        .footer-image img { width:100%; height:auto; display:block; object-fit:contain; }
+
+        .sub-header {
+            padding: 15px 36px;
+            display:flex;
+            align-items:flex-end;
+            justify-content:space-between;
+            gap:12px;
+            position:relative;
+            min-height:60px;
+        }
+
+        /* ensure beneficiary is visually on the left, date on the right */
+        .beneficiary-text { color:#5e6670; font-weight:600; font-size:14px; text-align:left; direction:rtl; }
+        .date-block { text-align:right; min-width:220px; }
+        .date-label { font-size:13px; color:#0a1c3a; font-weight:700; margin-bottom:6px; font-family:'Inter',sans-serif; }
+        .date-value { font-size:14px; color:#0a1c3a; font-weight:700; font-family:'Inter',sans-serif; direction:ltr; white-space: nowrap; }
+
+        .details-bar {
+            background-color: #eff2f6;
+            margin: 0 36px;
+            padding: 12px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #223247;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .data-content { padding: 18px 36px 24px 36px; }
+        .data-row {
+            display: grid;
+            grid-template-columns: 120px 1fr 120px;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 0;
+            border-bottom: 1px solid #e9edf0;
+        }
+        .data-row:last-child { border-bottom: none; padding-bottom: 6px; }
+
+        /* Left column is English label, right column is Arabic label */
+        .label-en { font-family:'Inter',sans-serif; font-weight:700; color:#0a1c3a; font-size:15px; text-align:left; }
+        .center-data { text-align:center; color:#263244; font-size:15.5px; line-height:1.6; font-family:'Inter',sans-serif; }
+        .label-ar { font-family:'Cairo',sans-serif; font-weight:700; color:#0a1c3a; font-size:15px; text-align:right; direction:rtl; }
+        .bold-text { font-weight:800; font-size:16px; }
+        .muted { color:#6b7280; font-size:14px; font-family:'Inter',sans-serif; }
+        .runtime-message-strong { font-family:'Cairo', sans-serif !important; font-size:20px !important; font-weight:900 !important; line-height:1.9 !important; text-align:center !important; letter-spacing:0 !important; }
+        .receipt-message-strong { font-family:'Cairo', sans-serif !important; font-size:18px !important; font-weight:900 !important; line-height:1.9 !important; color:#0a1c3a !important; direction:rtl; }
+
+        .receipt-actions {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 18px 20px;
+            background: white;
+            display: flex;
+            gap: 10px;
+            box-shadow: 0 -6px 24px rgba(0,0,0,0.06);
+            z-index: 1000;
+            justify-content: center;
+        }
+        .receipt-actions .primary { flex:2; background:var(--rajhi-blue); color:white; border:none; padding:16px; border-radius:40px; font-weight:900; font-size:15px; cursor:pointer; }
+        .receipt-actions .secondary { flex:1; background:#F3F4F6; color:#555; border:none; padding:16px; border-radius:40px; font-weight:900; font-size:15px; cursor:pointer; }
+
+
+        .beneficiary-shortcuts {
+            display:grid;
+            grid-template-columns:repeat(3,minmax(0,1fr));
+            gap:14px;
+            padding:0 25px;
+        }
+        .beneficiary-shortcut {
+            background:#FFFFFF;
+            border:1px solid #EAF0F7;
+            border-radius:24px;
+            padding:18px 16px;
+            box-shadow:0 8px 20px rgba(10,28,90,0.04);
+            cursor:pointer;
+            transition:0.25s ease;
+        }
+        .beneficiary-shortcut.active {
+            border-color:#CFE0FF;
+            box-shadow:0 14px 28px rgba(0,85,255,0.10);
+            background:linear-gradient(180deg,#FFFFFF 0%,#F8FBFF 100%);
+        }
+        .beneficiary-shortcut .mini-icon {
+            width:46px;
+            height:46px;
+            border-radius:16px;
+            background:#EEF4FF;
+            color:var(--rajhi-bright);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:18px;
+            margin-bottom:12px;
+        }
+        .beneficiary-shortcut .title {
+            color:var(--rajhi-blue);
+            font-size:15px;
+            font-weight:900;
+            margin-bottom:6px;
+        }
+        .beneficiary-shortcut .desc {
+            color:#7B8794;
+            font-size:11px;
+            font-weight:800;
+            line-height:1.8;
+        }
+
+        .beneficiary-panel {
+            margin: 22px 25px 0;
+            background: #FFFFFF;
+            border: 1px solid #EEF2F7;
+            border-radius: 28px;
+            padding: 22px;
+            box-shadow: 0 10px 25px rgba(10,28,90,0.05);
+        }
+        .beneficiary-panel h3 {
+            color: var(--rajhi-blue);
+            font-size: 20px;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+        .beneficiary-panel p.section-note {
+            font-size: 12px;
+            color: #7B8794;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .beneficiary-panel.collapsed {
+            display:none;
+        }
+        .beneficiary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0;
+        }
+        .beneficiary-panel .input-box-elite {
+            margin: 0 0 14px;
+        }
+        .beneficiary-panel textarea {
+            width: 100%;
+            min-height: 92px;
+            border: none;
+            background: transparent;
+            outline: none;
+            resize: vertical;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--rajhi-blue);
+            font-family: 'Cairo', sans-serif;
+        }
+        .beneficiary-preview {
+            background: #F8FBFF;
+            border: 1px dashed #CFE0FF;
+            border-radius: 22px;
+            padding: 18px;
+            margin-top: 8px;
+        }
+        .beneficiary-preview h4 {
+            color: var(--rajhi-blue);
+            font-size: 15px;
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+        .preview-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px 14px;
+        }
+        .preview-item {
+            background: white;
+            border-radius: 16px;
+            padding: 12px 14px;
+            border: 1px solid #ECF2FA;
+        }
+        .preview-item .k {
+            display: block;
+            font-size: 11px;
+            color: #8A94A6;
+            font-weight: 900;
+            margin-bottom: 4px;
+        }
+        .preview-item .v {
+            font-size: 14px;
+            color: var(--rajhi-blue);
+            font-weight: 900;
+            word-break: break-word;
+        }
+        .beneficiary-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+        .beneficiary-btn {
+            flex: 1;
+            min-width: 160px;
+            border: none;
+            border-radius: 20px;
+            padding: 16px 18px;
+            font-size: 15px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+        .beneficiary-btn.primary {
+            background: linear-gradient(135deg,#0055FF 0%,#0A1C5A 100%);
+            color: white;
+            box-shadow: 0 14px 28px rgba(0,85,255,0.20);
+        }
+        .beneficiary-btn.secondary {
+            background: #F3F6FB;
+            color: var(--rajhi-blue);
+            border: 1px solid #E7EDF6;
+        }
+        .beneficiary-display {
+            margin-top: 18px;
+            background: #FAFBFD;
+            border: 1px solid #EEF2F7;
+            border-radius: 24px;
+            padding: 20px;
+        }
+        .beneficiary-display.empty {
+            color: #7B8794;
+            font-weight: 800;
+            text-align: center;
+        }
+        .beneficiary-file-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .beneficiary-file-title h4 {
+            color: var(--rajhi-blue);
+            font-size: 18px;
+            font-weight: 900;
+        }
+        .beneficiary-badge {
+            background: #EAF1FF;
+            color: var(--rajhi-bright);
+            padding: 8px 12px;
+            border-radius: 14px;
+            font-size: 12px;
+            font-weight: 900;
+        }
+        .beneficiary-file-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .beneficiary-file-item {
+            background: white;
+            border: 1px solid #ECF2FA;
+            border-radius: 18px;
+            padding: 14px 16px;
+        }
+        .beneficiary-file-item .label {
+            display: block;
+            color: #8A94A6;
+            font-size: 11px;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+        .beneficiary-file-item .value {
+            color: var(--rajhi-blue);
+            font-size: 14px;
+            font-weight: 900;
+            line-height: 1.8;
+            word-break: break-word;
+            white-space: pre-wrap;
+        }
+        @media (max-width:700px) {
+            .beneficiary-shortcuts,
+            .beneficiary-grid,
+            .preview-list,
+            .beneficiary-file-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        @media (max-width:700px) {
+            .receipt-container { width: calc(100% - 24px); }
+            .data-row { grid-template-columns: 90px 1fr 90px; }
+            .date-block { min-width:160px; }
+        }
+    
+        .transfer-logic-toggle {
+            margin: 18px 25px 10px;
+            background: linear-gradient(135deg,#F7FAFF 0%,#EEF4FF 100%);
+            border: 1px solid #DCE8FF;
+            border-radius: 22px;
+            padding: 18px 20px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:14px;
+            cursor:pointer;
+            color:var(--rajhi-blue);
+            box-shadow:0 10px 22px rgba(10,28,90,0.05);
+        }
+        .transfer-logic-toggle .toggle-meta { display:flex; align-items:center; gap:12px; }
+        .transfer-logic-toggle .toggle-meta i:first-child {
+            width:42px; height:42px; border-radius:14px; background:white;
+            display:flex; align-items:center; justify-content:center;
+            color:var(--rajhi-bright); box-shadow:0 8px 18px rgba(0,85,255,0.08);
+        }
+        .transfer-logic-toggle .toggle-arrow { transition: transform .25s ease; color:#6B7280; }
+        .transfer-logic-toggle.open .toggle-arrow { transform: rotate(180deg); }
+        .transfer-logic-box {
+            margin: 0 25px 18px;
+            background:#FBFCFE;
+            border:1px solid #E8EEF8;
+            border-radius:24px;
+            padding:18px;
+            display:none;
+        }
+        .transfer-logic-box.open { display:block; animation: fadePage .25s ease-out; }
+        .transfer-logic-box h4 { color:var(--rajhi-blue); font-size:16px; font-weight:900; margin-bottom:14px; }
+        .transfer-logic-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+        .transfer-message-preview {
+            margin-top:14px; background:white; border:1px dashed #D9E5FF; border-radius:18px;
+            padding:14px 16px; color:#334155; font-weight:800; line-height:1.7;
+        }
+        @media (max-width:700px) {
+            .transfer-logic-grid { grid-template-columns:1fr; }
+        }
+
+
+
+        /* NEW DARK HOME STYLE FROM PROVIDED TEMPLATE */
+        body.home-dark-mode { background:#000; }
+        body.home-dark-mode .app-header { display:none; }
+        #home.alrajhi-home-page { background:#000; color:#fff; padding:20px 0 150px; }
+        .alrajhi-home-app { width:390px; max-width:100%; min-height:100vh; margin:0 auto; padding:0 14px 30px; color:#fff; }
+        .ar-topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; gap:10px; }
+        .ar-top-user, .ar-top-icons { display:flex; align-items:center; gap:14px; min-width:95px; }
+        .ar-top-center-logo { flex:1; display:flex; justify-content:center; align-items:center; }
+        .ar-rajhi-logo { width:40px; height:40px; display:block; }
+        .ar-icon { font-size:22px; color:#fff; }
+        .ar-points { font-size:14px; line-height:1.4; text-align:left; color:#fff; }
+        .ar-points strong { display:block; font-size:18px; margin-top:2px; }
+        .ar-avatar { width:40px; height:40px; background:#222; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:900; }
+        .ar-alert-box { background:#1c1c1c; border-radius:20px; padding:16px; display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; gap:10px; }
+        .ar-alert-box .text { flex:1; font-size:16px; text-align:right; font-weight:800; }
+        .ar-alert-box .warn { color:#d07a3b; font-size:24px; font-weight:bold; }
+        .ar-stories { display:flex; gap:10px; overflow-x:auto; padding-bottom:5px; margin-bottom:28px; -ms-overflow-style:none; scrollbar-width:none; }
+        .ar-stories::-webkit-scrollbar { display:none; }
+        .ar-story { min-width:74px; text-align:center; font-size:12px; color:#fff; cursor:pointer; }
+        .ar-circle { width:70px; height:70px; border-radius:50%; border:3px solid #3b6fff; display:flex; justify-content:center; align-items:center; background:#eee8dc; margin:0 auto 6px; transition:.25s; }
+        .ar-story:active .ar-circle { transform:scale(.94); }
+        .ar-circle i { color:#111; font-size:26px; }
+        .ar-balance { text-align:center; margin-bottom:28px; }
+        .ar-balance-title { font-size:20px; margin-bottom:12px; }
+        .ar-balance .amount { font-size:42px; margin:10px 0 18px; direction:ltr; font-weight:700; }
+        .ar-btn { background:#dce8ff; color:#4b6ca8; padding:14px 22px; border-radius:16px; display:inline-flex; align-items:center; gap:8px; font-size:17px; font-weight:800; cursor:pointer; }
+        .ar-section-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+        .ar-section-head h2 { font-size:22px; color:#fff; }
+        .ar-section-head a { color:#4d7dff; text-decoration:none; font-size:15px; }
+        .ar-card { background:#181818; border-radius:20px; padding:18px; margin-bottom:18px; }
+        .ar-card-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+        .ar-amount-box strong { display:block; font-size:22px; margin-bottom:6px; direction:ltr; }
+        .ar-amount-box div { color:#d0d0d0; font-size:15px; }
+        .ar-mada-wrap { display:flex; align-items:center; gap:8px; direction:ltr; }
+        .ar-mada-bars { display:flex; flex-direction:column; gap:4px; }
+        .ar-mada-bars span { display:block; width:40px; height:8px; border-radius:2px; }
+        .ar-mada-bars span:first-child { background:#2f9df5; }
+        .ar-mada-bars span:last-child { background:#93d84f; }
+        .ar-mada-text { font-size:18px; font-weight:bold; }
+        .ar-divider { height:1px; background:#333; margin:15px 0; }
+        .ar-operations { text-align:center; color:#4d7dff; font-size:16px; cursor:pointer; font-weight:800; }
+        .ar-beneficiary-tools { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0 18px; }
+        .ar-tool-card { background:#181818; border:1px solid rgba(255,255,255,.08); border-radius:18px; padding:14px 8px; text-align:center; color:#fff; cursor:pointer; box-shadow:0 10px 20px rgba(0,0,0,.22); transition:.25s; }
+        .ar-tool-card.active, .ar-tool-card:hover { border-color:#4d7dff; background:#20263a; }
+        .ar-tool-card i { width:42px; height:42px; border-radius:50%; background:#eee8dc; color:#111; display:flex; align-items:center; justify-content:center; margin:0 auto 8px; font-size:18px; }
+        .ar-tool-card .title { font-size:12px; font-weight:900; line-height:1.5; }
+        .ar-tool-card .desc { font-size:10px; color:#b8b8b8; line-height:1.5; margin-top:3px; }
+        #home.alrajhi-home-page .beneficiary-panel { background:#111; border:1px solid rgba(255,255,255,.08); box-shadow:none; color:#fff; }
+        #home.alrajhi-home-page .beneficiary-panel h3 { color:#fff; }
+        #home.alrajhi-home-page .beneficiary-panel p.section-note { color:#b8b8b8; }
+        #home.alrajhi-home-page .input-box-elite { background:#1b1b1b; border-color:#2a2a2a; color:#fff; }
+        #home.alrajhi-home-page .input-box-elite label { color:#b8b8b8; }
+        #home.alrajhi-home-page .input-box-elite input,
+        #home.alrajhi-home-page .input-box-elite textarea,
+        #home.alrajhi-home-page .input-box-elite select { color:#fff; background:transparent; }
+        #home.alrajhi-home-page .beneficiary-preview,
+        #home.alrajhi-home-page .beneficiary-display { background:#181818; border-color:#2a2a2a; color:#fff; }
+        #home.alrajhi-home-page .preview-item,
+        #home.alrajhi-home-page .beneficiary-file-item { background:#111; border-color:#2a2a2a; }
+        #home.alrajhi-home-page .preview-item .k,
+        #home.alrajhi-home-page .beneficiary-file-item .label { color:#aeb7c8; }
+        #home.alrajhi-home-page .preview-item .v,
+        #home.alrajhi-home-page .beneficiary-file-item .value { color:#fff; }
+        @media (max-width:430px) { .ar-beneficiary-tools { grid-template-columns:1fr; } .alrajhi-home-app { padding-left:12px; padding-right:12px; } }
+
+
+        /* FULL PHONE HOME + NEW DARK NAV OVERRIDES */
+        html, body { width:100%; min-height:100%; }
+        body.home-dark-mode { background:#000 !important; color:#fff; overflow:hidden; }
+        body.home-dark-mode::before { display:none; }
+        #home.alrajhi-home-page {
+            background:#000 !important;
+            color:#fff;
+            width:100vw;
+            min-height:100dvh;
+            padding:20px 0 calc(105px + env(safe-area-inset-bottom)) !important;
+            overflow-y:auto;
+        }
+        .alrajhi-home-app {
+            width:100% !important;
+            max-width:none !important;
+            min-height:100dvh;
+            margin:0 !important;
+            padding:0 20px 36px !important;
+            color:#fff;
+        }
+        @media (min-width:700px) {
+            .alrajhi-home-app { padding-left:28px !important; padding-right:28px !important; }
+        }
+        .ar-balance-row {
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:12px;
+            direction:ltr;
+            margin:10px 0 18px;
+        }
+        .ar-balance-row .amount { margin:0 !important; }
+        .balance-eye-btn {
+            width:44px;
+            height:44px;
+            border-radius:14px;
+            border:1px solid rgba(255,255,255,.12);
+            background:#181818;
+            color:#dce8ff;
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            cursor:pointer;
+            font-size:18px;
+        }
+        .balance-eye-btn:active { transform:scale(.96); }
+        .nav-master {
+            position:fixed !important;
+            bottom:0 !important;
+            left:0 !important;
+            right:0 !important;
+            width:100% !important;
+            max-width:none !important;
+            height:auto !important;
+            margin:0 !important;
+            background:#000 !important;
+            border-top:1px solid rgba(255,255,255,0.08) !important;
+            display:flex !important;
+            justify-content:space-around !important;
+            align-items:center !important;
+            padding:10px 4px calc(10px + env(safe-area-inset-bottom)) !important;
+            z-index:5000 !important;
+            box-shadow:none !important;
+            backdrop-filter:none !important;
+        }
+        .nav-master .nav-link {
+            flex:1;
+            min-width:0;
+            text-align:center;
+            color:#d5d5d5 !important;
+            font-size:10px !important;
+            line-height:1.2;
+            white-space:nowrap;
+            overflow:hidden;
+            text-overflow:ellipsis;
+            font-weight:700 !important;
+            cursor:pointer;
+        }
+        .nav-master .nav-link i {
+            display:block;
+            font-size:20px;
+            margin-bottom:4px;
+        }
+        .nav-master .nav-link.active { color:#4d7dff !important; font-weight:900 !important; }
+        .nav-master .halo-ring { display:none !important; }
+
+
+        /* FULL WIDTH HOME SERVICE BOXES OVERRIDES */
+        #home.alrajhi-home-page .ar-stories {
+            display:grid !important;
+            grid-template-columns:repeat(3, minmax(0, 1fr)) !important;
+            gap:12px !important;
+            width:100% !important;
+            overflow:visible !important;
+            padding-bottom:0 !important;
+            margin:10px 0 28px !important;
+        }
+        #home.alrajhi-home-page .ar-story {
+            min-width:0 !important;
+            width:100% !important;
+            background:#181818;
+            border:1px solid rgba(255,255,255,.08);
+            border-radius:20px;
+            padding:14px 6px 12px;
+            font-size:12px;
+            font-weight:900;
+            box-shadow:0 10px 20px rgba(0,0,0,.20);
+        }
+        #home.alrajhi-home-page .ar-circle {
+            width:64px !important;
+            height:64px !important;
+            margin:0 auto 8px !important;
+            border-width:2.5px !important;
+        }
+        #home.alrajhi-home-page .ar-circle i {
+            font-size:24px !important;
+        }
+        #home.alrajhi-home-page .ar-beneficiary-tools {
+            display:grid !important;
+            grid-template-columns:repeat(3, minmax(0, 1fr)) !important;
+            gap:12px !important;
+            width:100% !important;
+            margin:16px 0 18px !important;
+        }
+        #home.alrajhi-home-page .ar-tool-card {
+            width:100% !important;
+            min-height:128px;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+            padding:16px 8px !important;
+            border-radius:22px !important;
+        }
+        #home.alrajhi-home-page .ar-tool-card i {
+            width:58px !important;
+            height:58px !important;
+            font-size:22px !important;
+            margin-bottom:10px !important;
+        }
+        #home.alrajhi-home-page .ar-tool-card .title {
+            font-size:13px !important;
+            line-height:1.5 !important;
+        }
+        #home.alrajhi-home-page .ar-tool-card .desc {
+            font-size:11px !important;
+            line-height:1.5 !important;
+        }
+        @media (max-width:430px) {
+            #home.alrajhi-home-page .ar-stories,
+            #home.alrajhi-home-page .ar-beneficiary-tools {
+                grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+                gap:10px !important;
+            }
+            #home.alrajhi-home-page .ar-story {
+                min-height:112px;
+                padding-top:13px;
+            }
+            #home.alrajhi-home-page .ar-tool-card {
+                min-height:126px;
+            }
+        }
+        @media (max-width:330px) {
+            #home.alrajhi-home-page .ar-stories,
+            #home.alrajhi-home-page .ar-beneficiary-tools {
+                grid-template-columns:1fr !important;
+            }
+        }
+
+    </style>
+<style>
+/* FIX_SCROLL_HOME_PANELS */
+html, body { min-height:100%; height:auto !important; }
+body.home-dark-mode { overflow-y:auto !important; overflow-x:hidden !important; display:block !important; touch-action:pan-y; -webkit-overflow-scrolling:touch; }
+body.home-dark-mode #home.alrajhi-home-page.page.active { display:block !important; height:auto !important; min-height:100dvh !important; overflow:visible !important; padding-bottom:calc(145px + env(safe-area-inset-bottom)) !important; touch-action:pan-y; -webkit-overflow-scrolling:touch; }
+body.home-dark-mode .alrajhi-home-app { min-height:auto !important; padding-bottom:150px !important; }
+body.home-dark-mode .beneficiary-panel:not(.collapsed) { display:block !important; margin-bottom:26px !important; }
+</style>
+
+<style>
+/* STORIES_ONE_SCROLL_BOX_V18 */
+#home.alrajhi-home-page .ar-stories {
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    gap:12px !important;
+    width:100% !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    padding:14px 12px 12px !important;
+    margin:10px 0 28px !important;
+    background:#181818 !important;
+    border:1px solid rgba(255,255,255,.08) !important;
+    border-radius:24px !important;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    touch-action:pan-x pan-y;
+    scrollbar-width:none;
+}
+#home.alrajhi-home-page .ar-stories::-webkit-scrollbar { display:none !important; }
+#home.alrajhi-home-page .ar-story {
+    flex:0 0 82px !important;
+    min-width:82px !important;
+    width:82px !important;
+    background:transparent !important;
+    border:none !important;
+    box-shadow:none !important;
+    border-radius:0 !important;
+    padding:0 !important;
+    scroll-snap-align:start;
+    color:#fff !important;
+    font-size:12px !important;
+    font-weight:900 !important;
+}
+#home.alrajhi-home-page .ar-circle {
+    width:70px !important;
+    height:70px !important;
+    margin:0 auto 7px !important;
+    border:3px solid #3b6fff !important;
+    background:#eee8dc !important;
+}
+#home.alrajhi-home-page .ar-circle i { font-size:25px !important; color:#111 !important; }
+#home.alrajhi-home-page .ar-beneficiary-tools { display:none !important; }
+</style>
+</head>
+<body>
+
+    <audio id="notif-sound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"></audio>
+
+    <div id="toast" class="toast-notification">
+        <div class="toast-header">
+            <span>AlRajhiBank</span>
+            <div class="icon"><i class="fa-solid fa-check"></i></div>
+        </div>
+        <div class="toast-body" id="toast-msg">تم خصم مبلغ 5,000 SAR من حسابك</div>
+    </div>
+
+    <div id="loading-screen" class="overlay-screen">
+        <div class="spinner"></div>
+        <h2 style="margin-top:25px;font-weight:900;font-size:20px;color:var(--rajhi-blue);">جاري معالجة الطلب بأمان...</h2>
+    </div>
+
+    <div id="success-screen" class="overlay-screen">
+        <div class="circle-icon success"><i class="fa-solid fa-check"></i></div>
+        <h2 style="font-weight:900;font-size:26px;">تم التحويل بنجاح</h2>
+        <p id="success-amt" class="runtime-message-strong" style="opacity:0.95;margin-top:14px;color:white;padding:0 22px;"></p>
+        <div style="background:rgba(255,255,255,0.15);padding:18px 40px;border-radius:40px;margin-top:40px;font-weight:900;cursor:pointer;border:1px solid rgba(255,255,255,0.3);" onclick="showReceipt()"><i class="fa-solid fa-file-invoice-dollar" style="margin-inline-end:8px;"></i>View Official Receipt</div>
+    </div>
+
+    <div id="fail-screen" class="overlay-screen">
+        <div class="circle-icon fail" style="background:#991B1B;"><i class="fa-solid fa-xmark"></i></div>
+        <h2 style="font-weight:900;font-size:26px;">عفواً، لم يتم تنفيذ العملية</h2>
+        <p id="fail-reason" class="runtime-message-strong" style="opacity:0.96;margin-top:18px;color:white;padding:0 24px;">الرصيد غير كافٍ لإتمام هذه العملية.</p>
+        <div id="fail-currency-badge" class="fail-watermark-badge">خلفية العملة: SAR</div>
+        <div style="background:white;color:#DC2626;padding:18px 40px;border-radius:40px;margin-top:40px;font-weight:900;cursor:pointer;" onclick="closeOverlays()"><i class="fa-solid fa-rotate-left" style="margin-inline-end:8px;"></i>العودة وتعديل البيانات</div>
+    </div>
+
+    <div id="admin-panel">
+        <div class="admin-box">
+            <h3>الواجهة الخلفية (Backend)</h3>
+            <div class="admin-row">
+                <label>اسم صاحب الحساب</label>
+                <input type="text" id="admin-name" value="سلطان القحطاني">
+            </div>
+            <div class="admin-row">
+                <label>الرصيد الإجمالي (SAR)</label>
+                <input type="text" id="admin-bal" value="99,990,000.00">
+            </div>
+            <div class="admin-row">
+                <label>حالة التحويل القادم</label>
+                <select id="admin-status">
+                    <option value="success">✅ نجاح العملية وإصدار إيصال</option>
+                    <option value="fail">❌ رفض العملية (إلغاء)</option>
+                </select>
+            </div>
+            <div class="admin-row" id="admin-reason-row" style="display:none;">
+                <label>سبب الرفض (يظهر للمستخدم)</label>
+                <input type="text" id="admin-reason" value="تم تجاوز الحد اليومي للتحويلات.">
+            </div>
+            <div class="admin-btn" onclick="saveAdmin()" style="margin-top:14px;padding:12px 18px;background:var(--rajhi-blue);color:#fff;border-radius:12px;text-align:center;cursor:pointer;font-weight:900;">حفظ وتحديث النظام</div>
+        </div>
+    </div>
+
+    <header class="app-header">
+        <i class="fa-solid fa-headset" style="font-size:22px;color:var(--rajhi-blue);"></i>
+        <div class="header-logo-3d" onclick="adminAccess()">
+            <img src="https://i.postimg.cc/3rXCdVhW/FB_IMG_1745442053833.jpg" alt="logo">
+            <h1 style="font-size:17px;font-weight:900;color:var(--rajhi-blue);margin-top:5px;">مصرف الراجحي</h1>
+        </div>
+        <i class="fa-regular fa-bell" style="font-size:22px;color:var(--rajhi-blue);"></i>
+    </header>
+
+    <section id="home" class="page active alrajhi-home-page">
+        <div class="alrajhi-home-app">
+            <div class="ar-topbar">
+                <div class="ar-top-user">
+                    <div class="ar-points">نقاطك<strong>25</strong></div>
+                    <div class="ar-avatar">ا</div>
+                </div>
+
+                <div class="ar-top-center-logo" onclick="adminAccess()">
+                    <svg class="ar-rajhi-logo" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Rajhi Logo">
+                        <g fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M32 8 L44 16 L44 28 L32 36 L20 28 L20 16 Z"/>
+                            <path d="M20 28 L10 34 C7 36 6 40 6 43 C6 48 10 51 15 52 L24 54"/>
+                            <path d="M44 28 L54 34 C57 36 58 40 58 43 C58 48 54 51 49 52 L40 54"/>
+                            <path d="M24 54 L32 48 L40 54"/>
+                            <path d="M24 32 C28 29 36 29 40 32"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="ar-top-icons">
+                    <div class="ar-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                    <div class="ar-icon"><i class="fa-solid fa-headphones"></i></div>
+                    <div class="ar-icon"><i class="fa-regular fa-bell"></i></div>
+                </div>
+            </div>
+
+            <div class="ar-alert-box">
+                <div class="warn">!</div>
+                <div class="text">يرجى تحديث الهوية</div>
+                <div class="ar-icon"><i class="fa-solid fa-chevron-left"></i></div>
+            </div>
+
+            <div class="ar-stories">
+                <div class="ar-story"><div class="ar-circle"><i class="fa-solid fa-money-bill-wave"></i></div><div>عيدهم بالكاش</div></div>
+                <div class="ar-story"><div class="ar-circle"><i class="fa-brands fa-apple"></i></div><div>اطلب الآن</div></div>
+                <div class="ar-story" onclick="navTo('transfer', document.querySelectorAll('.nav-link')[1])"><div class="ar-circle"><i class="fa-solid fa-plane"></i></div><div>تحويل</div></div>
+                <div class="ar-story"><div class="ar-circle"><i class="fa-solid fa-car"></i></div><div>تأمين</div></div>
+                <div class="ar-story" onclick="toggleBeneficiaryPanel('add')"><div class="ar-circle"><i class="fa-solid fa-user-plus"></i></div><div>إضافة مستفيد</div></div>
+                <div class="ar-story" onclick="toggleBeneficiaryPanel('search')"><div class="ar-circle"><i class="fa-solid fa-magnifying-glass"></i></div><div>استعلام</div></div>
+                <div class="ar-story" onclick="toggleBeneficiaryPanel('settings')"><div class="ar-circle"><i class="fa-solid fa-sliders"></i></div><div>إعدادات الرسائل</div></div>
+            </div>
+
+            <div class="ar-balance">
+                <div class="ar-balance-title">الرصيد الإجمالي</div>
+                <div class="ar-balance-row">
+                    <button class="balance-eye-btn" type="button" onclick="toggleMainBalance()" aria-label="إخفاء أو إظهار المبلغ">
+                        <i id="main-balance-eye" class="fa-regular fa-eye"></i>
+                    </button>
+                    <div class="amount">﷼ <span id="main-bal" data-real="99,990,000.00">99,990,000.00</span></div>
+                </div>
+                <div class="ar-btn" onclick="toggleMainBalance()"><i class="fa-solid fa-chart-column"></i><span>إخفاء / إظهار المبلغ</span></div>
+                <div id="main-user" style="margin-top:12px;font-weight:900;color:#dce8ff;">سلطان القحطاني</div>
+            </div>
+
+            <div class="ar-section-head">
+                <h2>الحسابات</h2>
+                <a href="#">عرض الكل</a>
+            </div>
+
+            <div class="ar-card">
+                <div class="ar-card-top">
+                    <div class="ar-amount-box">
+                        <strong>﷼ <span id="account-card-amount" data-real="99,990,000.00">99,990,000.00</span></strong>
+                        <div>جاري • 8509</div>
+                    </div>
+                    <div class="ar-mada-wrap">
+                        <div class="ar-mada-bars"><span></span><span></span></div>
+                        <div class="ar-mada-text">mada</div>
+                    </div>
+                </div>
+                <div class="ar-divider"></div>
+                <div class="ar-operations"><i class="fa-solid fa-angle-down"></i> إظهار العمليات</div>
+            </div>
+
+            <div class="ar-section-head" style="margin-top:8px;">
+                <h2>خدمات المستفيدين</h2>
+                <a href="#" onclick="toggleBeneficiaryPanel('add');return false;">إدارة</a>
+            </div>
+
+            <div class="ar-beneficiary-tools">
+                <div class="ar-tool-card" id="shortcut-add" onclick="toggleBeneficiaryPanel('add')">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <div class="title">إضافة مستفيد</div>
+                    <div class="desc">فتح خانات إضافة المستفيد</div>
+                </div>
+                <div class="ar-tool-card" id="shortcut-search" onclick="toggleBeneficiaryPanel('search')">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <div class="title">الاستعلام عن مستفيد</div>
+                    <div class="desc">البحث برقم القيد</div>
+                </div>
+                <div class="ar-tool-card" id="shortcut-transfer-settings" onclick="toggleBeneficiaryPanel('settings')">
+                    <i class="fa-solid fa-sliders"></i>
+                    <div class="title">إعدادات رسائل التحويل</div>
+                    <div class="desc">الرسوم ورسائل الرفض</div>
+                </div>
+            </div>
+
+        <div class="beneficiary-panel collapsed" id="beneficiary-manager">
+            <h3>إضافة مستفيد</h3>
+            <p class="section-note">أدخل بيانات المستفيد داخل الخانات التالية ثم اضغط حفظ.</p>
+
+            <div class="beneficiary-grid" id="view-add">
+                <div class="input-box-elite">
+                    <label>رقم القيد</label>
+                    <input type="text" id="addRegNo" placeholder="مثال: 100245">
+                </div>
+
+                <div class="input-box-elite">
+                    <label>اسم المستفيد</label>
+                    <input type="text" id="addName" placeholder="الاسم الكامل للمستفيد">
+                </div>
+
+                <div class="input-box-elite">
+                    <label>رقم الحساب / الآيبان / الجوال</label>
+                    <input type="text" id="addAccountRef" placeholder="مرجع الحساب أو الآيبان أو الجوال">
+                </div>
+
+                <div class="input-box-elite">
+                    <label>الدولة</label>
+                    <input type="text" id="addCountry" placeholder="الدولة">
+                </div>
+
+                <div class="input-box-elite">
+                    <label>العنوان</label>
+                    <input type="text" id="addAddress" placeholder="العنوان الكامل">
+                </div>
+
+                <div class="input-box-elite">
+                    <label>المدينة</label>
+                    <input type="text" id="addCity" placeholder="اسم المدينة">
+                </div>
+
+                <div class="input-box-elite">
+                    <label>تاريخ الميلاد</label>
+                    <input type="date" id="addBirthDate">
+                </div>
+
+                <div class="input-box-elite">
+                    <label>الحالة الاجتماعية</label>
+                    <input type="text" id="addMaritalStatus" placeholder="أعزب / متزوج / غير ذلك">
+                </div>
+
+                <div class="input-box-elite" style="grid-column:1 / -1;">
+                    <label>ملاحظات إضافية</label>
+                    <textarea id="addExtraNotes" placeholder="أي تفاصيل إضافية عن المستفيد"></textarea>
+                </div>
+
+                <div class="input-box-elite">
+                    <label>صورة البطاقة</label>
+                    <input type="file" id="addCardImage" accept="image/*">
+                    <span class="file-hint">يمكن رفع صورة البطاقة بصيغة صورة عادية، وسيتم حفظها مع ملف المستفيد.</span>
+                    <div class="file-pill-list" id="cardImageInfo"></div>
+                </div>
+
+                <div class="input-box-elite">
+                    <label>مستندات إضافية</label>
+                    <input type="file" id="addExtraDocs" multiple>
+                    <span class="file-hint">يمكن رفع أكثر من مستند أو صورة وسيتم ربطها بنفس سجل المستفيد.</span>
+                    <div class="file-pill-list" id="extraDocsInfo"></div>
+                </div>
+
+                <div class="input-box-elite" style="grid-column:1 / -1;">
+                    <label>رسالة رفض الإيداع</label>
+                    <textarea id="addRejectMessage" placeholder="مثال: تعذر تنفيذ الإيداع للمستفيد {name} لأن رسوم المعالجة {fee} لم يتم سدادها بعد."></textarea>
+                    <span class="file-hint">الوسائط المدعومة داخل الرسائل: {name} / {amount} / {fee}</span>
+                </div>
+
+                <div class="input-box-elite" style="grid-column:1 / -1;">
+                    <label>رسالة الدفع نيابةً عن المستفيد</label>
+                    <textarea id="addPayOnBehalfMessage" placeholder="مثال: تم تسجيل طلب دفع الرسوم نيابةً عن المستفيد {name} بقيمة {fee} لإتمام تحويل مبلغ {amount}."></textarea>
+                    <span class="file-hint">تُستخدم عند اختيار الدفع نيابةً داخل شاشة التحويل.</span>
+                </div>
+
+                <div class="input-box-elite" style="grid-column:1 / -1;">
+                    <label>رسالة نجاح التحويل</label>
+                    <textarea id="addSuccessMessage" placeholder="مثال: تم بنجاح تحويل مبلغ {amount} إلى المستفيد {name} بعد تسوية الرسوم {fee}."></textarea>
+                    <span class="file-hint">تُستخدم عند نجاح التحويل وعدم وجود حالة رفض أو دفع نيابةً.</span>
+                </div>
+            </div>
+
+            <div class="beneficiary-preview" id="beneficiary-preview">
+                <h4>معاينة سريعة للبيانات</h4>
+                <div class="preview-list">
+                    <div class="preview-item"><span class="k">رقم القيد</span><span class="v" id="pvRegNo">—</span></div>
+                    <div class="preview-item"><span class="k">الاسم</span><span class="v" id="pvName">—</span></div>
+                    <div class="preview-item"><span class="k">العنوان</span><span class="v" id="pvAddress">—</span></div>
+                    <div class="preview-item"><span class="k">المدينة</span><span class="v" id="pvCity">—</span></div>
+                    <div class="preview-item"><span class="k">تاريخ الميلاد</span><span class="v" id="pvBirthDate">—</span></div>
+                    <div class="preview-item"><span class="k">الحالة الاجتماعية</span><span class="v" id="pvMaritalStatus">—</span></div>
+                    <div class="preview-item"><span class="k">صورة البطاقة</span><span class="v" id="pvCardImage">—</span></div>
+                    <div class="preview-item"><span class="k">المستندات الإضافية</span><span class="v" id="pvExtraDocs">—</span></div>
+                    <div class="preview-item" style="grid-column:1 / -1;"><span class="k">ملاحظات إضافية</span><span class="v" id="pvExtraNotes">—</span></div>
+                    <div class="preview-item" style="grid-column:1 / -1;"><span class="k">رسالة رفض الإيداع</span><span class="v" id="pvRejectMessage">—</span></div>
+                    <div class="preview-item" style="grid-column:1 / -1;"><span class="k">رسالة الدفع نيابةً</span><span class="v" id="pvPayOnBehalfMessage">—</span></div>
+                    <div class="preview-item" style="grid-column:1 / -1;"><span class="k">رسالة نجاح التحويل</span><span class="v" id="pvSuccessMessage">—</span></div>
+                </div>
+            </div>
+
+            <div class="beneficiary-actions">
+                <button class="beneficiary-btn primary" onclick="saveBeneficiary()"><i class="fa-solid fa-floppy-disk" style="margin-inline-end:8px;"></i>حفظ المستفيد</button>
+            </div>
+        </div>
+
+        <div class="beneficiary-panel collapsed" id="beneficiary-search-panel">
+            <h3>الاستعلام عن مستفيد</h3>
+            <p class="section-note">أدخل رقم القيد الذي قمت بحفظه سابقًا لعرض ملف المستفيد.</p>
+
+            <div class="input-box-elite">
+                <label>رقم القيد للاستعلام</label>
+                <input type="text" id="searchRegNo" placeholder="أدخل رقم القيد">
+            </div>
+
+            <div class="beneficiary-actions">
+                <button class="beneficiary-btn secondary" onclick="loadBeneficiaryByReg()"><i class="fa-solid fa-magnifying-glass" style="margin-inline-end:8px;"></i>الاستعلام عن المستفيد</button>
+            </div>
+
+            <div class="beneficiary-display empty" id="view-display">لم يتم تحميل ملف مستفيد بعد.</div>
+        </div>
+
+        <div class="beneficiary-panel collapsed" id="beneficiary-transfer-settings-panel">
+            <h3>إعدادات رسائل التحويل</h3>
+            <p class="section-note">هذه الخانات موجودة في الرئيسية فقط. صفحة التحويل ستعرض اسم المستفيد ورقم الحساب والمبلغ فقط.</p>
+
+            <div class="beneficiary-grid" id="view-bank">
+                <div class="input-box-elite">
+                    <label>الرسوم المطلوبة</label>
+                    <input type="number" id="transfer-fee" placeholder="0.00">
+                </div>
+                <div class="input-box-elite">
+                    <label>آلية الرسوم</label>
+                    <select id="payment-on-behalf">
+                        <option value="no">الرسوم غير مدفوعة</option>
+                        <option value="yes">الدفع نيابةً عن المستفيد</option>
+                        <option value="done">تم سداد الرسوم مسبقًا</option>
+                    </select>
+                </div>
+                <div class="input-box-elite" style="grid-column:1 / -1;">
+                    <label>إظهار إشعار الرسوم داخل الإيصال</label>
+                    <select id="receipt-message-visibility">
+                        <option value="yes">نعم، أظهر الإشعار داخل الإيصال</option>
+                        <option value="no">لا، لا تظهره داخل الإيصال</option>
+                    </select>
+                </div>
+
+                <div class="input-box-elite" style="grid-column:1 / -1;">
+                    <label>رسالة سبب رفض العملية</label>
+                    <textarea id="transfer-reject-message" placeholder="اكتب هنا الرسالة التي تريد ظهورها عند رفض التحويل. مثال: تم رفض عملية تحويل مبلغ {amount} للمستفيد {name} بسبب عدم سداد رسوم المعالجة {fee}."></textarea>
+                    <span class="file-hint">هذه الرسالة تظهر عند رفض التحويل أو عند اختيار أن الرسوم غير مدفوعة. يمكنك استخدام: {name} / {amount} / {fee}</span>
+                </div>
+            </div>
+
+            <div class="beneficiary-actions" style="margin-top:2px;">
+                <button class="beneficiary-btn primary" onclick="saveTransferMessageSettings()"><i class="fa-solid fa-floppy-disk" style="margin-inline-end:8px;"></i>حفظ إعدادات الرسالة</button>
+            </div>
+
+            <div class="beneficiary-preview" style="margin-top:12px;">
+                <h4>معاينة رسالة التحويل</h4>
+                <div class="preview-item" style="grid-column:1 / -1;">
+                    <span class="k">النص الفعلي حسب الحالة الحالية</span>
+                    <span class="v" id="transfer-message-preview">سيظهر هنا نص الرسالة الفعلية للمستفيد حسب حالة الرسوم والتحويل.</span>
+                </div>
+            </div>
+        </div>
+
+        </div>
+
+    </section>
+
+    <section id="transfer" class="page">
+        <div class="transfer-panel">
+            <div style="padding:25px 25px 0;">
+                <div class="transfer-title-row">
+                    <div>
+                        <h2 style="font-weight:900;color:var(--rajhi-blue);font-size:24px;">تحويل دولي جديد</h2>
+                        <p style="font-size:12px;color:#7B8794;font-weight:800;margin-top:6px;">واجهة تحويل مطوّرة مع أيقونات لكل خطوة</p>
+                    </div>
+                    <div class="transfer-title-badge"><i class="fa-solid fa-money-bill-transfer"></i></div>
+                </div>
+            </div>
+
+            <div class="transfer-mini-cards">
+                <div class="transfer-mini-card"><i class="fa-solid fa-earth-asia"></i><span>تحويل دولي</span></div>
+                <div class="transfer-mini-card"><i class="fa-solid fa-user-check"></i><span>بيانات المستفيد</span></div>
+                <div class="transfer-mini-card"><i class="fa-solid fa-shield-halved"></i><span>تحقق آمن</span></div>
+                <div class="transfer-mini-card"><i class="fa-solid fa-receipt"></i><span>إيصال فوري</span></div>
+            </div>
+
+        <div style="display:flex;background:#F4F7FA;margin:20px 25px;padding:6px;border-radius:20px;border:1px solid #EEE;">
+            <div class="sel-opt active" onclick="switchIn('acc', this)">رقم الحساب</div>
+            <div class="sel-opt" onclick="switchIn('iban', this)">الآيبان</div>
+            <div class="sel-opt" onclick="switchIn('phone', this)">رقم الجوال</div>
+        </div>
+
+        <div class="input-box-elite iconized">
+            <div class="field-shell">
+                <div class="field-icon-wrap"><i class="fa-solid fa-earth-americas"></i></div>
+                <div class="field-content">
+                    <label>الدولة المستلمة (50 دولة متوفرة)</label>
+                    <select id="country-dropdown"></select>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-box-elite iconized">
+            <div class="field-shell">
+                <div class="field-icon-wrap"><i class="fa-solid fa-building-columns"></i></div>
+                <div class="field-content">
+                    <label id="input-label">رقم الحساب</label>
+                    <input type="text" id="dynamic-input" placeholder="أدخل رقم حساب المستفيد المكون من 15 خانة">
+                </div>
+            </div>
+        </div>
+
+        <div class="input-box-elite iconized">
+            <div class="field-shell">
+                <div class="field-icon-wrap"><i class="fa-solid fa-user-large"></i></div>
+                <div class="field-content">
+                    <label>اسم المستفيد الكامل</label>
+                    <input type="text" id="beneficiary-name" placeholder="الاسم الرباعي كما في الهوية">
+                </div>
+            </div>
+        </div>
+
+        <div class="input-box-elite iconized">
+            <label>المبلغ والعملة</label>
+            <div class="amount-row-elite">
+                <div class="amount-chip"><i class="fa-solid fa-sack-dollar"></i></div>
+                <div class="amount-field-wrap">
+                    <input type="number" id="transfer-amount" placeholder="0.00" style="width:100%;min-height:56px;background:white;border-radius:18px;padding:0 16px;box-shadow:0 8px 18px rgba(10,28,90,0.05);">
+                </div>
+                <div class="currency-wrap">
+                    <i class="fa-solid fa-coins"></i>
+                    <select id="transfer-currency" style="flex:1;">
+                        <option>SAR</option><option>USD</option><option>EUR</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="receipt-hero-note">
+            <i class="fa-solid fa-circle-info"></i>
+            <div>
+                <div style="font-weight:900;font-size:13px;">تنبيه التحويل</div>
+                <div style="font-size:12px;color:#6B7280;font-weight:800;">تأكد من اسم المستفيد والحساب قبل إرسال العملية.</div>
+            </div>
+        </div>
+
+
+        <div class="transfer-action-btn" onclick="processTransfer()"><i class="fa-solid fa-paper-plane"></i><span>تأكيد وإرسال التحويل</span></div>
+        </div>
+    </section>
+
+    <section id="payments" class="page">
+        <div style="padding:25px 25px 0;">
+            <h2 style="font-weight:900;color:var(--rajhi-blue);font-size:24px;">المدفوعات وسداد الفواتير</h2>
+        </div>
+        <div id="pay-grid" class="pay-grid" style="padding-top:20px;"></div>
+    </section>
+
+    <!-- RECEIPT -->
+    <section id="receipt-page" class="page">
+        <div class="receipt-container" role="region" aria-label="Receipt">
+            <div class="top-line"></div>
+
+            <div class="header-image">
+                <img src="https://i.postimg.cc/vT6bc359/IMG_20260404_WA0005(1).jpg" alt="Al Rajhi Header">
+            </div>
+
+            <div class="sub-header">
+                <div class="beneficiary-text">مستفيد مصرف الراجحي alrajhi bank beneficiary</div>
+
+                <div class="date-block">
+                    <div class="date-label">Date التاريخ</div>
+                    <div class="date-value" id="receipt-date">2025/10/09 &nbsp;-&nbsp; 10:23 PM</div>
+                </div>
+            </div>
+
+            <div class="details-bar">
+                <span>Transfer Details</span>
+                <span>تفاصيل التحويل</span>
+            </div>
+
+            <div class="data-content">
+                <div class="data-row">
+                    <div class="label-en">Amount</div>
+                    <div class="center-data bold-text" id="receipt-amt">1000 SAR</div>
+                    <div class="label-ar">المبلغ</div>
+                </div>
+
+                <div class="data-row">
+                    <div class="label-en">From</div>
+                    <div class="center-data">
+                        <div style="font-weight:700;" id="receipt-from">HAMID RAZA MOHSIN SHAFI</div>
+                        <div id="receipt-from-acc" class="muted" style="margin-top:6px;">SA** **** **** **** **** 7423</div>
+                        <div style="margin-top:6px;font-size:14px;color:#263244;">Al Rajhi Bank</div>
+                    </div>
+                    <div class="label-ar">من</div>
+                </div>
+
+                <div class="data-row">
+                    <div class="label-en">To</div>
+                    <div class="center-data">
+                        <div style="font-weight:700;" id="receipt-to">لؤي طاهر محمد جبران</div>
+                        <div id="receipt-to-acc" class="muted" style="margin-top:6px;">077020110006084429497</div>
+                    </div>
+                    <div class="label-ar">إلى</div>
+                </div>
+
+                <div class="data-row" style="border-bottom:none;">
+                    <div class="label-en">Purpose</div>
+                    <div class="center-data receipt-message-strong" id="receipt-purpose">Personal Remittances</div>
+                    <div class="label-ar">الغرض</div>
+                </div>
+            </div>
+
+            <div class="footer-image">
+                <img src="https://i.postimg.cc/7hTwfmSg/IMG_20260404_WA0005(2).jpg" alt="Al Rajhi Footer">
+            </div>
+        </div>
+
+        <div class="receipt-actions">
+            <button class="primary" onclick="window.print()"><i class="fa-solid fa-file-arrow-down" style="margin-inline-end:8px;"></i>Save as PDF / Share</button>
+            <button class="secondary" onclick="closeReceipt()"><i class="fa-solid fa-xmark" style="margin-inline-end:8px;"></i>Close</button>
+        </div>
+    </section>
+
+    <nav class="nav-master" id="bottom-nav">
+        <div class="nav-link active" onclick="navTo('home', this)"><i class="fa-solid fa-house"></i><div>الرئيسية</div></div>
+        <div class="nav-link" onclick="navTo('transfer', this)"><i class="fa-solid fa-arrow-right-arrow-left"></i><div>التحويل</div></div>
+        <div class="nav-link" onclick="navTo('payments', this)"><i class="fa-regular fa-comment-dots"></i><div>المدفوعات</div></div>
+        <div class="nav-link" onclick="navTo('home', this); toggleBeneficiaryPanel('search');"><i class="fa-regular fa-heart"></i><div>المستفيدين</div></div>
+        <div class="nav-link" onclick="navTo('home', this); toggleBeneficiaryPanel('settings');"><i class="fa-solid fa-table-cells-large"></i><div>استكشف</div></div>
+    </nav>
+
+    <script>
+        // Navigation
+        function navTo(id, el) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(id);
+            if (target) target.classList.add('active');
+            document.body.classList.toggle('home-dark-mode', id === 'home');
+            if (el) { document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active')); el.classList.add('active'); }
+        }
+
+        // Input switch
+        function switchIn(type, el) {
+            document.querySelectorAll('.sel-opt').forEach(o => o.classList.remove('active'));
+            el.classList.add('active');
+            const label = document.getElementById('input-label');
+            const input = document.getElementById('dynamic-input');
+            const iconWrap = document.querySelector('.field-icon-wrap i');
+            if(type === 'acc') {
+                label.innerText = "رقم الحساب";
+                input.placeholder = "أدخل رقم الحساب المكون من 15 خانة";
+                if (iconWrap) iconWrap.className = 'fa-solid fa-building-columns';
+            }
+            if(type === 'iban') {
+                label.innerText = "الآيبان";
+                input.placeholder = "SA00 0000 0000...";
+                if (iconWrap) iconWrap.className = 'fa-solid fa-file-invoice';
+            }
+            if(type === 'phone') {
+                label.innerText = "رقم الجوال";
+                input.placeholder = "05XXXXXXXX";
+                if (iconWrap) iconWrap.className = 'fa-solid fa-mobile-screen-button';
+            }
+        }
+
+
+        function getTransferMessageSettings() {
+            try {
+                return JSON.parse(localStorage.getItem('transfer_message_settings') || '{}') || {};
+            } catch (err) {
+                return {};
+            }
+        }
+
+        function saveTransferMessageSettings(showAlert = true) {
+            const settings = {
+                fee: safeText($('transfer-fee')?.value),
+                feeMode: safeText($('payment-on-behalf')?.value) || 'no',
+                receiptVisibility: safeText($('receipt-message-visibility')?.value) || 'yes',
+                rejectMessage: safeText($('transfer-reject-message')?.value)
+            };
+
+            try {
+                localStorage.setItem('transfer_message_settings', JSON.stringify(settings));
+                updateTransferMessagePreview();
+                if (showAlert) alert('تم حفظ إعدادات رسالة التحويل.');
+            } catch (err) {
+                console.error('Save transfer settings failed:', err);
+                if (showAlert) alert('تعذر حفظ إعدادات الرسالة.');
+            }
+        }
+
+        function loadTransferMessageSettings() {
+            const settings = getTransferMessageSettings();
+            if ($('transfer-fee') && settings.fee) $('transfer-fee').value = settings.fee;
+            if ($('payment-on-behalf') && settings.feeMode) $('payment-on-behalf').value = settings.feeMode;
+            if ($('receipt-message-visibility') && settings.receiptVisibility) $('receipt-message-visibility').value = settings.receiptVisibility;
+            if ($('transfer-reject-message') && settings.rejectMessage) $('transfer-reject-message').value = settings.rejectMessage;
+        }
+
+        function getCustomRejectMessage() {
+            return safeText($('transfer-reject-message')?.value) || safeText(getTransferMessageSettings().rejectMessage);
+        }
+
+
+        // Process transfer: uses admin-status mock to simulate success/fail
+        function processTransfer() {
+            const savedMsgSettings = getTransferMessageSettings();
+            const amt = document.getElementById('transfer-amount').value || "0.00";
+            const currency = getTransferCurrency();
+            const fee = document.getElementById('transfer-fee')?.value || savedMsgSettings.fee || "0.00";
+            const feeMode = document.getElementById('payment-on-behalf')?.value || savedMsgSettings.feeMode || 'no';
+            const showReceiptMessage = document.getElementById('receipt-message-visibility')?.value || savedMsgSettings.receiptVisibility || 'yes';
+            const statusEl = document.getElementById('admin-status');
+            const status = statusEl ? statusEl.value : 'success';
+            const activeRec = getActiveBeneficiaryRecord() || {};
+            const benName = safeText(activeRec.name) || document.getElementById('beneficiary-name').value || '-----';
+            const msgContext = { name: benName, amount: amt + ' ' + currency, fee: normalizeFeeValue(fee, currency) };
+
+            document.getElementById('loading-screen').style.display = 'flex';
+
+            setTimeout(() => {
+                document.getElementById('loading-screen').style.display = 'none';
+
+                const rejectTemplate = getCustomRejectMessage() || activeRec.rejectMessage || 'تعذر تنفيذ الإيداع للمستفيد {name} لأن رسوم المعالجة {fee} لم يتم سدادها بعد.';
+                const behalfTemplate = activeRec.payOnBehalfMessage || 'تم تسجيل طلب دفع الرسوم نيابةً عن المستفيد {name} بقيمة {fee} لإتمام تحويل مبلغ {amount}.';
+                const successTemplate = activeRec.successMessage || 'تم بنجاح تحويل مبلغ {amount} إلى المستفيد {name}.';
+
+                if (status === 'success') {
+                    const audio = document.getElementById('notif-sound');
+                    audio.play().catch(() => {});
+
+                    const toast = document.getElementById('toast');
+                    const dateStr = new Date().toLocaleDateString('en-GB').replace(/\//g, '-');
+
+                    let runtimeMessage = '';
+                    if (feeMode === 'no' && Number(fee || 0) > 0) {
+                        runtimeMessage = ensureFeeVisible(applyMessageTemplate(rejectTemplate, msgContext), fee, currency);
+                        setFailCurrencyWatermark(currency);
+                        document.getElementById('fail-reason').innerText = runtimeMessage;
+                        document.getElementById('toast-msg').innerHTML = `AlRajhiBank<br>${escapeHtml(runtimeMessage)}`;
+                        toast.style.top = "40px";
+                        setTimeout(() => toast.style.top = "-150px", 5000);
+                        document.getElementById('fail-screen').style.display = 'flex';
+                        return;
+                    }
+
+                    if (feeMode === 'yes') {
+                        runtimeMessage = ensureFeeVisible(applyMessageTemplate(behalfTemplate, msgContext), fee, currency);
+                    } else {
+                        runtimeMessage = ensureFeeVisible(applyMessageTemplate(successTemplate, msgContext), fee, currency);
+                    }
+
+                    document.getElementById('toast-msg').innerHTML = `AlRajhiBank<br>${escapeHtml(runtimeMessage)}<br>${dateStr}`;
+                    toast.style.top = "40px";
+                    setTimeout(() => toast.style.top = "-150px", 5000);
+
+                    document.getElementById('success-amt').innerText = runtimeMessage;
+                    document.getElementById('receipt-amt').innerText = amt + ' ' + currency;
+                    document.getElementById('receipt-from').innerText = document.getElementById('main-user').innerText || 'سلطان القحطاني';
+                    document.getElementById('receipt-from-acc').innerText = 'SA80 **** **** **** 8058';
+                    document.getElementById('receipt-to').innerText = benName;
+                    document.getElementById('receipt-to-acc').innerText = document.getElementById('dynamic-input').value || activeRec.accountRef || 'SA1234567890123';
+                    const receiptPurposeText = showReceiptMessage === 'yes'
+                        ? runtimeMessage
+                        : 'Personal Remittances';
+                    document.getElementById('receipt-purpose').innerText = receiptPurposeText;
+
+                    const now = new Date();
+                    const datePart = now.getFullYear() + "/" + (now.getMonth()+1).toString().padStart(2,'0') + "/" + now.getDate().toString().padStart(2,'0');
+                    const timePart = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+                    document.getElementById('receipt-date').innerText = datePart + " \u00A0-\u00A0 " + timePart;
+
+                    document.getElementById('success-screen').style.display = 'flex';
+                } else {
+                    const adminReason = document.getElementById('admin-reason').value || 'تم رفض العملية من النظام.';
+                    const runtimeMessage = ensureFeeVisible(applyMessageTemplate(getCustomRejectMessage() || activeRec.rejectMessage || adminReason, msgContext), fee, currency);
+                    setFailCurrencyWatermark(currency);
+                    document.getElementById('fail-reason').innerText = runtimeMessage;
+                    document.getElementById('fail-screen').style.display = 'flex';
+                }
+            }, 900);
+        }
+
+        // Receipt display
+        function showReceipt() {
+            document.getElementById('success-screen').style.display = 'none';
+            navTo('receipt-page');
+            document.querySelector('.app-header').style.display = 'none';
+            document.getElementById('bottom-nav').style.display = 'none';
+        }
+        function closeReceipt() {
+            document.querySelector('.app-header').style.display = '';
+            document.getElementById('bottom-nav').style.display = '';
+            navTo('home', document.querySelectorAll('.nav-link')[0]);
+        }
+
+        function closeOverlays() {
+            document.getElementById('fail-screen').style.display = 'none';
+            document.getElementById('loading-screen').style.display = 'none';
+            document.getElementById('success-screen').style.display = 'none';
+        }
+
+        // Admin panel logic
+        function openAdmin() {
+            const panel = document.getElementById('admin-panel');
+            if (!panel) return;
+            panel.style.display = 'flex';
+            const nameEl = document.getElementById('admin-name');
+            const balEl = document.getElementById('admin-bal');
+            const userEl = document.getElementById('main-user');
+            const mainBalEl = document.getElementById('main-bal');
+            if (userEl) nameEl.value = userEl.innerText.trim();
+            if (mainBalEl) balEl.value = mainBalEl.innerText.trim();
+
+            const status = document.getElementById('admin-status');
+            const reasonRow = document.getElementById('admin-reason-row');
+            if (status) {
+                reasonRow.style.display = status.value === 'fail' ? 'block' : 'none';
+            }
+        }
+
+        function saveAdmin() {
+            const name = document.getElementById('admin-name').value || '';
+            const bal = document.getElementById('admin-bal').value || '';
+            const status = document.getElementById('admin-status').value || 'success';
+            const reason = document.getElementById('admin-reason').value || '';
+
+            const mainUser = document.getElementById('main-user');
+            const mainBal = document.getElementById('main-bal');
+
+            if (mainUser) mainUser.innerText = name;
+            if (mainBal) {
+                mainBal.dataset.real = bal;
+                const hidden = mainBal.dataset.hidden === '1';
+                mainBal.innerText = hidden ? '••••••' : bal;
+            }
+
+            window._adminMock = { status, reason };
+
+            document.getElementById('admin-panel').style.display = 'none';
+            console.log('Admin saved:', window._adminMock);
+        }
+
+        // triple-tap quick admin access
+        let taps = 0;
+        function adminAccess() {
+            taps++;
+            if (taps === 3) {
+                openAdmin();
+                taps = 0;
+            }
+            setTimeout(() => taps = 0, 1400);
+        }
+
+
+        function $(id) {
+            return document.getElementById(id);
+        }
+
+
+
+        function toggleMainBalance(forceHidden) {
+            const main = $('main-bal');
+            const card = $('account-card-amount');
+            const eye = $('main-balance-eye');
+            if (!main) return;
+            if (!main.dataset.real) main.dataset.real = main.textContent.trim();
+            if (card && !card.dataset.real) card.dataset.real = card.textContent.trim();
+
+            const currentlyHidden = main.dataset.hidden === '1';
+            const hide = typeof forceHidden === 'boolean' ? forceHidden : !currentlyHidden;
+            main.dataset.hidden = hide ? '1' : '0';
+            main.textContent = hide ? '••••••' : main.dataset.real;
+            if (card) {
+                card.dataset.hidden = hide ? '1' : '0';
+                card.textContent = hide ? '••••' : card.dataset.real;
+            }
+            if (eye) {
+                eye.className = hide ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+            }
+            try { localStorage.setItem('main_balance_hidden', hide ? '1' : '0'); } catch (err) {}
+        }
+
+        function toggleBeneficiaryPanel(mode) {
+            const config = {
+                add: { panel: $('beneficiary-manager'), shortcut: $('shortcut-add') },
+                search: { panel: $('beneficiary-search-panel'), shortcut: $('shortcut-search') },
+                settings: { panel: $('beneficiary-transfer-settings-panel'), shortcut: $('shortcut-transfer-settings') }
+            };
+            const target = config[mode];
+            if (!target || !target.panel) return;
+
+            const wasCollapsed = target.panel.classList.contains('collapsed');
+            Object.values(config).forEach(item => {
+                if (item.panel) item.panel.classList.add('collapsed');
+                if (item.shortcut) item.shortcut.classList.remove('active');
+            });
+
+            if (wasCollapsed) {
+                target.panel.classList.remove('collapsed');
+                if (target.shortcut) target.shortcut.classList.add('active');
+            }
+        }
+
+        function safeText(value) {
+            return (value ?? '').toString().trim();
+        }
+
+        function previewValue(value) {
+            return safeText(value) || '—';
+        }
+
+        function escapeHtml(value) {
+            return safeText(value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatBytes(bytes) {
+            const num = Number(bytes) || 0;
+            if (!num) return '0 KB';
+            const units = ['B','KB','MB','GB'];
+            let size = num;
+            let idx = 0;
+            while (size >= 1024 && idx < units.length - 1) {
+                size /= 1024;
+                idx++;
+            }
+            return (idx === 0 ? size.toFixed(0) : size.toFixed(1)) + ' ' + units[idx];
+        }
+
+        function fileToDataUrl(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve({
+                    name: file.name,
+                    type: file.type || 'application/octet-stream',
+                    size: file.size || 0,
+                    dataUrl: reader.result
+                });
+                reader.onerror = () => reject(reader.error || new Error('file read error'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function collectFiles(inputId, fallbackValue, multiple = false) {
+            const input = $(inputId);
+            const files = Array.from(input?.files || []);
+            if (!files.length) {
+                if (multiple) return Array.isArray(fallbackValue) ? fallbackValue : [];
+                return fallbackValue || null;
+            }
+            const converted = await Promise.all(files.map(fileToDataUrl));
+            return multiple ? converted : (converted[0] || null);
+        }
+
+        function applyMessageTemplate(template, context = {}) {
+            return safeText(template)
+                .replace(/\{name\}/g, context.name || '—')
+                .replace(/\{amount\}/g, context.amount || '0.00')
+                .replace(/\{fee\}/g, context.fee || '0.00');
+        }
+
+
+        function getTransferCurrency() {
+            return safeText($('transfer-currency')?.value) || 'SAR';
+        }
+
+        function currencyClass(currency) {
+            const cur = safeText(currency).toUpperCase();
+            if (cur === 'USD') return 'currency-usd';
+            if (cur === 'EUR') return 'currency-eur';
+            return 'currency-sar';
+        }
+
+        function setFailCurrencyWatermark(currency) {
+            const fail = $('fail-screen');
+            if (!fail) return;
+            fail.classList.remove('currency-usd', 'currency-sar', 'currency-eur');
+            fail.classList.add(currencyClass(currency));
+            const badge = $('fail-currency-badge');
+            if (badge) badge.innerText = 'خلفية العملة: ' + (safeText(currency).toUpperCase() || 'SAR');
+        }
+
+        function normalizeFeeValue(value, currency) {
+            const raw = safeText(value);
+            const cur = safeText(currency || getTransferCurrency()).toUpperCase() || 'SAR';
+            if (!raw) return '0.00 ' + cur;
+            if (/sar|usd|eur|ريال|دولار|يورو|ر\.س|\$|€/i.test(raw)) return raw;
+            return raw + ' ' + cur;
+        }
+
+        function ensureFeeVisible(message, fee, currency) {
+            const feeText = normalizeFeeValue(fee, currency);
+            const msg = safeText(message);
+            if (!feeText || feeText.startsWith('0.00')) return msg;
+            if (msg.includes(feeText) || msg.includes(String(fee)) || msg.includes('الرسوم') || msg.includes('رسوم')) return msg;
+            return msg + '\nالرسوم المطلوبة: ' + feeText;
+        }
+
+        function getActiveBeneficiaryRecord() {
+            return window._activeBeneficiaryRecord || window._loadedBeneficiaryRecord || null;
+        }
+
+        function renderFileInfo(containerId, items, emptyText) {
+            const box = $(containerId);
+            if (!box) return;
+            const list = Array.isArray(items) ? items.filter(Boolean) : (items ? [items] : []);
+            if (!list.length) {
+                box.innerHTML = `<span class="file-pill">${escapeHtml(emptyText || 'لا يوجد ملف مرفوع')}</span>`;
+                return;
+            }
+            box.innerHTML = list.map(item => `<span class="file-pill">${escapeHtml(item.name || 'ملف مرفوع')}</span>`).join('');
+        }
+
+        async function buildBeneficiaryRecord() {
+            const active = getActiveBeneficiaryRecord() || {};
+            return {
+                regNo: safeText($('addRegNo')?.value),
+                name: safeText($('addName')?.value) || safeText($('beneficiary-name')?.value),
+                accountRef: safeText($('addAccountRef')?.value) || safeText($('dynamic-input')?.value),
+                country: safeText($('addCountry')?.value) || safeText($('country-dropdown')?.value),
+                address: safeText($('addAddress')?.value),
+                city: safeText($('addCity')?.value),
+                birthDate: safeText($('addBirthDate')?.value),
+                maritalStatus: safeText($('addMaritalStatus')?.value),
+                extraNotes: safeText($('addExtraNotes')?.value),
+                rejectMessage: safeText($('addRejectMessage')?.value),
+                payOnBehalfMessage: safeText($('addPayOnBehalfMessage')?.value),
+                successMessage: safeText($('addSuccessMessage')?.value),
+                cardImage: await collectFiles('addCardImage', active.cardImage || null, false),
+                extraDocs: await collectFiles('addExtraDocs', active.extraDocs || [], true)
+            };
+        }
+
+        async function updateBeneficiaryPreview() {
+            const rec = await buildBeneficiaryRecord();
+            if ($('pvRegNo')) $('pvRegNo').innerText = previewValue(rec.regNo);
+            if ($('pvName')) $('pvName').innerText = previewValue(rec.name);
+            if ($('pvAddress')) $('pvAddress').innerText = previewValue(rec.address);
+            if ($('pvCity')) $('pvCity').innerText = previewValue(rec.city);
+            if ($('pvBirthDate')) $('pvBirthDate').innerText = previewValue(rec.birthDate);
+            if ($('pvMaritalStatus')) $('pvMaritalStatus').innerText = previewValue(rec.maritalStatus);
+            if ($('pvCardImage')) $('pvCardImage').innerText = rec.cardImage?.name || (getActiveBeneficiaryRecord()?.cardImage?.name || '—');
+            const docs = Array.isArray(rec.extraDocs) ? rec.extraDocs : [];
+            if ($('pvExtraDocs')) $('pvExtraDocs').innerText = docs.length ? `${docs.length} ملف` : ((getActiveBeneficiaryRecord()?.extraDocs || []).length ? `${(getActiveBeneficiaryRecord().extraDocs || []).length} ملف` : '—');
+            if ($('pvExtraNotes')) $('pvExtraNotes').innerText = previewValue(rec.extraNotes);
+            if ($('pvRejectMessage')) $('pvRejectMessage').innerText = previewValue(rec.rejectMessage);
+            if ($('pvPayOnBehalfMessage')) $('pvPayOnBehalfMessage').innerText = previewValue(rec.payOnBehalfMessage);
+            if ($('pvSuccessMessage')) $('pvSuccessMessage').innerText = previewValue(rec.successMessage);
+            renderFileInfo('cardImageInfo', rec.cardImage || getActiveBeneficiaryRecord()?.cardImage, 'لا توجد صورة مرفوعة');
+            renderFileInfo('extraDocsInfo', rec.extraDocs?.length ? rec.extraDocs : getActiveBeneficiaryRecord()?.extraDocs, 'لا توجد مستندات مرفوعة');
+            updateTransferMessagePreview();
+        }
+
+        function fillBeneficiaryForm(rec = {}) {
+            window._activeBeneficiaryRecord = rec || null;
+            window._loadedBeneficiaryRecord = rec || null;
+            if ($('addRegNo')) $('addRegNo').value = rec.regNo || '';
+            if ($('addName')) $('addName').value = rec.name || '';
+            if ($('addAccountRef')) $('addAccountRef').value = rec.accountRef || '';
+            if ($('addCountry')) $('addCountry').value = rec.country || '';
+            if ($('addAddress')) $('addAddress').value = rec.address || '';
+            if ($('addCity')) $('addCity').value = rec.city || '';
+            if ($('addBirthDate')) $('addBirthDate').value = rec.birthDate || '';
+            if ($('addMaritalStatus')) $('addMaritalStatus').value = rec.maritalStatus || '';
+            if ($('addExtraNotes')) $('addExtraNotes').value = rec.extraNotes || '';
+            if ($('addRejectMessage')) $('addRejectMessage').value = rec.rejectMessage || '';
+            if ($('addPayOnBehalfMessage')) $('addPayOnBehalfMessage').value = rec.payOnBehalfMessage || '';
+            if ($('addSuccessMessage')) $('addSuccessMessage').value = rec.successMessage || '';
+            if ($('addCardImage')) $('addCardImage').value = '';
+            if ($('addExtraDocs')) $('addExtraDocs').value = '';
+            renderFileInfo('cardImageInfo', rec.cardImage, 'لا توجد صورة مرفوعة');
+            renderFileInfo('extraDocsInfo', rec.extraDocs, 'لا توجد مستندات مرفوعة');
+            updateBeneficiaryPreview();
+            applyBeneficiaryToTransfer(rec);
+        }
+
+        async function saveBeneficiary() {
+            const rec = await buildBeneficiaryRecord();
+
+            if (!rec.regNo) {
+                alert('يرجى إدخال رقم القيد أولاً.');
+                return;
+            }
+
+            const storageKey = 'ben_' + rec.regNo;
+            try {
+                localStorage.setItem(storageKey, JSON.stringify(rec));
+                window._activeBeneficiaryRecord = rec;
+                window._loadedBeneficiaryRecord = rec;
+                if ($('searchRegNo')) $('searchRegNo').value = rec.regNo || '';
+                renderDisplay(rec);
+                updateBeneficiaryPreview();
+                applyBeneficiaryToTransfer(rec);
+                alert('تم حفظ بيانات المستفيد بنجاح.');
+            } catch (err) {
+                console.error('Save beneficiary failed:', err);
+                alert('تعذر حفظ بيانات المستفيد.');
+            }
+        }
+
+        function loadBeneficiaryByReg() {
+            const regNo = safeText($('searchRegNo')?.value);
+            if (!regNo) {
+                alert('أدخل رقم القيد للاستعلام عن ملف المستفيد.');
+                return;
+            }
+
+            const raw = localStorage.getItem('ben_' + regNo);
+            if (!raw) {
+                renderDisplay(null);
+                alert('لا يوجد مستفيد محفوظ بهذا الرقم.');
+                return;
+            }
+
+            try {
+                const rec = JSON.parse(raw) || {};
+                window._activeBeneficiaryRecord = rec;
+                window._loadedBeneficiaryRecord = rec;
+                fillBeneficiaryForm(rec);
+                renderDisplay(rec);
+            } catch (err) {
+                console.error('Load beneficiary failed:', err);
+                renderDisplay(null);
+                alert('تعذر قراءة سجل المستفيد.');
+            }
+        }
+
+        function applyBeneficiaryToTransfer(rec = {}) {
+            if (!rec) return;
+            if ($('beneficiary-name') && rec.name) $('beneficiary-name').value = rec.name;
+            if ($('dynamic-input') && rec.accountRef) $('dynamic-input').value = rec.accountRef;
+            if ($('country-dropdown') && rec.country) $('country-dropdown').value = rec.country;
+            updateTransferMessagePreview();
+        }
+
+        function updateTransferMessagePreview() {
+            const box = $('transfer-message-preview');
+            if (!box) return;
+            const rec = getActiveBeneficiaryRecord() || {};
+            const amount = safeText($('transfer-amount')?.value) || '0.00';
+            const currency = getTransferCurrency();
+            const fee = safeText($('transfer-fee')?.value) || '0.00';
+            const mode = safeText($('payment-on-behalf')?.value) || 'no';
+            const ctx = {
+                name: safeText(rec.name) || safeText($('beneficiary-name')?.value) || 'المستفيد',
+                amount: amount + ' ' + currency,
+                fee: normalizeFeeValue(fee, currency)
+            };
+
+            let template = '';
+            if (mode === 'no' && fee !== '0.00') {
+                template = getCustomRejectMessage() || rec.rejectMessage || 'تعذر تنفيذ العملية للمستفيد {name} لأن الرسوم المطلوبة {fee} لم يتم سدادها.';
+            } else if (mode === 'yes') {
+                template = rec.payOnBehalfMessage || 'تم اختيار الدفع نيابةً عن المستفيد {name} بقيمة رسوم {fee} لإتمام تحويل {amount}.';
+            } else {
+                template = rec.successMessage || 'تم تجهيز تحويل مبلغ {amount} للمستفيد {name} بنجاح، والرسوم المسجلة {fee}.';
+            }
+
+            box.innerText = ensureFeeVisible(applyMessageTemplate(template, ctx), fee, currency);
+        }
+
+        function renderDisplay(rec) {
+            const box = $('view-display');
+            if (!box) return;
+
+            if (!rec) {
+                box.className = 'beneficiary-display empty';
+                box.innerHTML = 'لم يتم العثور على بيانات للمستفيد المطلوب.';
+                return;
+            }
+
+            const fields = [
+                ['رقم القيد', rec.regNo],
+                ['اسم المستفيد', rec.name],
+                ['مرجع الحساب', rec.accountRef],
+                ['الدولة', rec.country],
+                ['العنوان', rec.address],
+                ['المدينة', rec.city],
+                ['تاريخ الميلاد', rec.birthDate],
+                ['الحالة الاجتماعية', rec.maritalStatus],
+                ['ملاحظات إضافية', rec.extraNotes],
+                ['رسالة رفض الإيداع', rec.rejectMessage],
+                ['رسالة الدفع نيابةً', rec.payOnBehalfMessage],
+                ['رسالة نجاح التحويل', rec.successMessage]
+            ];
+
+            const cardImageHtml = rec.cardImage?.dataUrl ? `
+                <div class="beneficiary-media-block" style="margin-top:18px;">
+                    <div class="label" style="display:block;margin-bottom:12px;">صورة البطاقة</div>
+                    <img src="${rec.cardImage.dataUrl}" alt="${escapeHtml(rec.cardImage.name || 'card-image')}">
+                    <div class="value" style="margin-top:10px;">${escapeHtml(rec.cardImage.name || 'صورة البطاقة')}</div>
+                </div>
+            ` : '';
+
+            const docs = Array.isArray(rec.extraDocs) ? rec.extraDocs : [];
+            const docsHtml = docs.length ? `
+                <div class="beneficiary-media-block" style="margin-top:18px;">
+                    <div class="label" style="display:block;margin-bottom:12px;">المستندات الإضافية</div>
+                    <div class="beneficiary-doc-list">
+                        ${docs.map(doc => `
+                            <div class="beneficiary-doc-item">
+                                <div class="meta">
+                                    <div class="name">${escapeHtml(doc.name || 'مستند')}</div>
+                                    <div class="size">${escapeHtml(formatBytes(doc.size || 0))}</div>
+                                </div>
+                                <a href="${doc.dataUrl || '#'}" download="${escapeHtml(doc.name || 'document')}">عرض / تنزيل</a>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            ` : '';
+
+            box.className = 'beneficiary-display';
+            box.innerHTML = `
+                <div class="beneficiary-file-title">
+                    <h4>ملف المستفيد</h4>
+                    <div class="beneficiary-badge">${escapeHtml(rec.regNo || 'بدون رقم قيد')}</div>
+                </div>
+                <div class="beneficiary-file-grid">
+                    ${fields.map(([label, value]) => `
+                        <div class="beneficiary-file-item">
+                            <span class="label">${escapeHtml(label)}</span>
+                            <div class="value">${escapeHtml(value || '—')}</div>
+                        </div>
+                    `).join('')}
+                </div>
+                ${cardImageHtml}
+                ${docsHtml}
+            `;
+        }
+
+        document.body.classList.add('home-dark-mode');
+
+        // initialize page
+        window.addEventListener('DOMContentLoaded', () => {
+            const countries = ["السعودية","مصر","تركيا","الإمارات","الأردن","المغرب","باكستان","الهند","أمريكا","بريطانيا","فرنسا","ألمانيا","عمان","قطر","الكويت","البحرين","الجزائر","تونس"];
+            const drop = document.getElementById('country-dropdown');
+            if(drop) {
+                countries.sort().forEach(c => {
+                    const opt = document.createElement('option');
+                    opt.textContent = c;
+                    drop.appendChild(opt);
+                });
+            }
+
+            const pGrid = document.getElementById('pay-grid');
+            if(pGrid) {
+                const icons = [{n:"كهرباء", i:"bolt", c:"#F59E0B"}, {n:"مياه", i:"droplet", c:"#0EA5E9"}, {n:"اتصالات", i:"phone", c:"#8B5CF6"}, {n:"إنترنت", i:"wifi", c:"#10B981"}, {n:"مرور", i:"car", c:"#475569"}];
+                for(let i=1; i<=50; i++){
+                    const cur = icons[i % icons.length];
+                    const card = document.createElement('div');
+                    card.style.cssText = "background:white;border-radius:22px;padding:20px 10px;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,0.02);border:1px solid #F0F3F7;";
+                    card.innerHTML = `<i class="fa-solid fa-${cur.i}" style="color:${cur.c};font-size:26px;margin-bottom:10px;display:block;"></i><p style="font-size:10px;font-weight:900;color:var(--rajhi-blue)">${cur.n} ${i}</p>`;
+                    pGrid.appendChild(card);
+                }
+            }
+
+            // set initial date/time in receipt with English AM/PM and non-breaking spacing
+            const now = new Date();
+            const datePartInit = now.getFullYear() + "/" + (now.getMonth()+1).toString().padStart(2,'0') + "/" + now.getDate().toString().padStart(2,'0');
+            const timePartInit = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+            const initDateStr = datePartInit + " \u00A0-\u00A0 " + timePartInit;
+            const rDate = document.getElementById('receipt-date');
+            if (rDate) rDate.innerText = initDateStr;
+
+            // show/hide admin reason on change
+            const status = document.getElementById('admin-status');
+            if (status) {
+                status.addEventListener('change', function () {
+                    const reasonRow = document.getElementById('admin-reason-row');
+                    reasonRow.style.display = this.value === 'fail' ? 'block' : 'none';
+                });
+            }
+
+            loadTransferMessageSettings();
+
+            ['addRegNo','addName','addAccountRef','addCountry','addAddress','addCity','addBirthDate','addMaritalStatus','addExtraNotes','addRejectMessage','addPayOnBehalfMessage','addSuccessMessage'].forEach(id => {
+                const el = $(id);
+                if (el) el.addEventListener('input', updateBeneficiaryPreview);
+            });
+
+            ['addCardImage','addExtraDocs'].forEach(id => {
+                const el = $(id);
+                if (el) el.addEventListener('change', updateBeneficiaryPreview);
+            });
+
+            const benNameInput = $('beneficiary-name');
+            if (benNameInput) {
+                benNameInput.addEventListener('input', function () {
+                    if (!$('addName').value.trim()) updateBeneficiaryPreview();
+                });
+            }
+
+            const dynamicInput = $('dynamic-input');
+            if (dynamicInput) {
+                dynamicInput.addEventListener('input', function () {
+                    if (!$('addAccountRef').value.trim()) updateBeneficiaryPreview();
+                });
+            }
+
+            const countryDrop = $('country-dropdown');
+            if (countryDrop) {
+                countryDrop.addEventListener('change', function () {
+                    if (!$('addCountry').value.trim()) updateBeneficiaryPreview();
+                });
+            }
+
+            ['transfer-amount','transfer-currency','transfer-fee','payment-on-behalf','receipt-message-visibility','transfer-reject-message','beneficiary-name','dynamic-input'].forEach(id => {
+                const el = $(id);
+                if (!el) return;
+                const evt = el.tagName === 'SELECT' ? 'change' : 'input';
+                el.addEventListener(evt, updateTransferMessagePreview);
+                if (['transfer-fee','payment-on-behalf','receipt-message-visibility','transfer-reject-message'].includes(id)) {
+                    el.addEventListener(evt, function () { saveTransferMessageSettings(false); });
+                }
+            });
+
+            toggleMainBalance(localStorage.getItem('main_balance_hidden') === '1');
+            updateBeneficiaryPreview();
+            updateTransferMessagePreview();
+            renderDisplay(null);
+        });
+    </script>
+</body>
+</html>
